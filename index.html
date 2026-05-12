@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baltistan · Indian & Balti Restaurant · Hitchin Road, Luton · Est. 1995</title>
+<meta name="description" content="Baltistan has cooked Balti, tandoor and biryani for the Hitchin Road end of Luton since 1995. Dine in, collection, free local delivery. 01582 413025.">
+<meta name="theme-color" content="#8B3A3A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400;9..144,500;9..144,700;9..144,800&family=Newsreader:opsz,ital,wght@6..72,0,400;6..72,0,500;6..72,1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4E4BC;
+    --paper-warm:#EBD7A6;
+    --paper-soft:#FAF1D8;
+    --oxblood:#8B3A3A;
+    --oxblood-deep:#5C2424;
+    --copper:#C68D5B;
+    --ink:#1A0F0D;
+    --ink-soft:#3D2A24;
+    --rule:rgba(26,15,13,.18);
+    --rule-cream:rgba(244,228,188,.32);
+
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --body:"Newsreader",Georgia,"Iowan Old Style",serif;
+
+    --rhythm:clamp(1rem,.74rem + .55vw,1.18rem);
+    --gutter:clamp(1.25rem,4vw,3.5rem);
+    --container:min(72rem,calc(100vw - var(--gutter) * 2));
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:var(--rhythm);
+    line-height:1.55;
+    font-optical-sizing:auto;
+    text-rendering:optimizeLegibility;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* paper grain — does the most work of any single rule on this site */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    pointer-events:none;
+    z-index:1;
+    opacity:.55;
+    mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.10  0 0 0 0 0.06  0 0 0 0 0.05  0 0 0 .045 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  ::selection{background:var(--oxblood);color:var(--paper)}
+
+  /* typography */
+  h1,h2,h3,h4{
+    font-family:var(--serif);
+    font-weight:500;
+    letter-spacing:-.012em;
+    text-wrap:balance;
+    margin:0;
+    color:var(--ink);
+  }
+  h1{
+    font-size:clamp(3.3rem,11.5vw + .5rem,12rem);
+    line-height:.86;
+    letter-spacing:-.04em;
+    font-weight:500;
+    font-variation-settings:"opsz" 144,"SOFT" 35,"WONK" 1;
+  }
+  h2{
+    font-size:clamp(2rem,4.4vw + .5rem,4.2rem);
+    line-height:.98;
+    font-variation-settings:"opsz" 72,"SOFT" 25;
+  }
+  h3{
+    font-size:clamp(1.25rem,1.5vw + .7rem,1.75rem);
+    line-height:1.15;
+    font-variation-settings:"opsz" 36;
+  }
+  p{margin:0 0 1em;text-wrap:pretty;hyphens:auto;-webkit-hyphens:auto}
+  p:last-child{margin-bottom:0}
+  em{font-style:italic;font-family:var(--body)}
+  a{color:inherit;text-decoration-color:var(--copper);text-decoration-thickness:.08em;text-underline-offset:.18em;transition:color .25s ease}
+  a:hover{color:var(--oxblood)}
+
+  /* layout shells */
+  .wrap{width:var(--container);margin-inline:auto;position:relative;z-index:2}
+  section{position:relative;z-index:2}
+  .eyebrow{
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:400;
+    font-size:.95rem;
+    letter-spacing:.04em;
+    color:var(--ink-soft);
+    margin:0 0 .65rem;
+  }
+  .rule-tiny{display:inline-block;width:1.6rem;height:1px;background:currentColor;vertical-align:middle;margin-right:.6rem;opacity:.65}
+
+  /* ────── topbar ────── */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:color-mix(in srgb,var(--paper) 92%,transparent);
+    backdrop-filter:saturate(140%) blur(8px);
+    -webkit-backdrop-filter:saturate(140%) blur(8px);
+    border-bottom:1px solid var(--rule);
+  }
+  .topbar__inner{
+    width:var(--container);margin-inline:auto;
+    display:flex;align-items:center;gap:1.25rem;
+    padding:.85rem 0;
+  }
+  .brand{
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:1.32rem;
+    letter-spacing:.01em;
+    font-variation-settings:"opsz" 36,"SOFT" 20;
+    text-decoration:none;
+    color:var(--ink);
+    white-space:nowrap;
+  }
+  .brand small{
+    display:block;
+    font-family:var(--body);
+    font-style:italic;
+    font-weight:400;
+    font-size:.7rem;
+    color:var(--ink-soft);
+    letter-spacing:.01em;
+    margin-top:-.1em;
+  }
+  nav{margin-left:auto;display:flex;gap:1.45rem;align-items:center}
+  nav a{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:1rem;
+    text-decoration:none;
+    color:var(--ink-soft);
+    position:relative;
+    padding-bottom:.25rem;
+  }
+  nav a::after{
+    content:"";position:absolute;left:0;right:100%;bottom:0;
+    height:1px;background:var(--oxblood);
+    transition:right .35s cubic-bezier(.5,0,.2,1);
+  }
+  nav a:hover{color:var(--ink)}
+  nav a:hover::after{right:0}
+  .tel-pill{
+    display:inline-flex;align-items:center;gap:.45rem;
+    font-family:var(--serif);font-weight:500;
+    background:var(--oxblood);color:var(--paper);
+    padding:.55rem 1rem .55rem .85rem;
+    border-radius:999px;
+    text-decoration:none;
+    font-size:.95rem;
+    letter-spacing:.005em;
+    transition:background .25s ease;
+  }
+  .tel-pill::before{content:"";width:.4rem;height:.4rem;border-radius:50%;background:var(--copper);box-shadow:0 0 0 .25rem color-mix(in srgb,var(--copper) 40%,transparent)}
+  .tel-pill:hover{background:var(--oxblood-deep);color:var(--paper)}
+  @media (max-width:760px){
+    nav{display:none}
+    .topbar__inner{padding:.7rem 0}
+    .brand{font-size:1.15rem}
+  }
+
+  /* ────── hero ────── */
+  .hero{padding:clamp(2.5rem,7vw,5.5rem) 0 0}
+  .hero__grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:clamp(1.5rem,3.5vw,3rem);
+    align-items:end;
+  }
+  .hero__lead{
+    grid-column:1;
+    display:flex;flex-direction:column;gap:1.2rem;
+  }
+  .hero__meta{
+    display:flex;flex-wrap:wrap;gap:1.4rem 2.2rem;
+    font-family:var(--serif);
+    font-style:italic;
+    font-size:1.05rem;
+    color:var(--ink-soft);
+  }
+  .hero__meta b{
+    display:block;font-style:normal;font-weight:500;color:var(--ink);
+    letter-spacing:.06em;text-transform:uppercase;font-size:.72rem;margin-bottom:.15rem;
+    font-family:var(--body);
+  }
+  .hero__title{
+    position:relative;
+    padding-top:.25rem;
+  }
+  .hero__title h1{display:block}
+  .hero__title .ampers{
+    color:var(--oxblood);
+    font-style:italic;
+    font-variation-settings:"opsz" 144,"SOFT" 70,"WONK" 1;
+  }
+  .hero__title .est{
+    position:absolute;top:.2rem;right:0;
+    font-family:var(--body);
+    font-style:italic;
+    font-size:clamp(.85rem,1vw + .4rem,1.1rem);
+    color:var(--ink-soft);
+    letter-spacing:.04em;
+    text-align:right;
+    line-height:1.3;
+  }
+  .hero__title .est b{
+    display:block;font-style:normal;font-weight:500;
+    color:var(--ink);letter-spacing:.18em;
+    font-size:.7rem;text-transform:uppercase;
+    margin-bottom:.3rem;font-family:var(--body);
+  }
+  .hero__caption{
+    max-width:42ch;
+    font-size:clamp(1.05rem,.6vw + 1rem,1.22rem);
+    line-height:1.5;
+    color:var(--ink-soft);
+    font-family:var(--body);
+  }
+  .hero__caption::first-letter{
+    font-family:var(--serif);
+    font-size:3em;float:left;line-height:.8;
+    padding:.18em .14em 0 0;
+    color:var(--oxblood);
+    font-weight:500;
+  }
+  .hero__cta{
+    display:flex;flex-wrap:wrap;gap:.85rem 1.1rem;align-items:center;
+    margin-top:.4rem;
+  }
+  .btn{
+    --bg:var(--oxblood);--fg:var(--paper);
+    display:inline-flex;align-items:center;gap:.65rem;
+    background:var(--bg);color:var(--fg);
+    font-family:var(--serif);font-weight:500;font-size:1rem;
+    padding:.85rem 1.4rem;
+    text-decoration:none;
+    border:1px solid var(--bg);
+    border-radius:0;
+    transition:transform .3s cubic-bezier(.4,0,.2,1),background .25s ease,color .25s ease;
+  }
+  .btn:hover{transform:translateY(-2px);background:var(--oxblood-deep)}
+  .btn--ghost{--bg:transparent;--fg:var(--ink);border:1px solid var(--ink)}
+  .btn--ghost:hover{background:var(--ink);color:var(--paper)}
+  .btn .arr{display:inline-block;transition:transform .35s ease}
+  .btn:hover .arr{transform:translateX(.25rem)}
+
+  /* ────── opening status row ────── */
+  .status{
+    margin-top:clamp(2.5rem,6vw,4.5rem);
+    border-block:1px solid var(--rule);
+    padding:1.05rem 0;
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    align-items:center;
+    gap:1.5rem;
+    font-family:var(--serif);font-style:italic;
+    color:var(--ink-soft);
+    font-size:1.02rem;
+  }
+  .status__dot{
+    display:inline-flex;align-items:center;gap:.55rem;
+    font-style:normal;font-family:var(--body);
+    font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);
+  }
+  .status__dot i{
+    width:.55rem;height:.55rem;border-radius:50%;background:var(--oxblood);
+    box-shadow:0 0 0 .3rem color-mix(in srgb,var(--oxblood) 28%,transparent);
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 0 .3rem color-mix(in srgb,var(--oxblood) 28%,transparent)}
+    50%{box-shadow:0 0 0 .55rem color-mix(in srgb,var(--oxblood) 12%,transparent)}
+  }
+  .status__hours{text-align:right;font-style:normal;font-family:var(--body);font-size:.95rem;color:var(--ink-soft)}
+  .status__hours b{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--ink)}
+  @media (max-width:680px){
+    .status{grid-template-columns:1fr;text-align:left;gap:.55rem}
+    .status__hours{text-align:left}
+  }
+
+  /* ────── marquee ────── */
+  .marquee{
+    margin-top:clamp(3rem,7vw,5rem);
+    background:var(--oxblood);
+    color:var(--paper);
+    overflow:hidden;
+    padding:1.4rem 0;
+    border-block:1px solid var(--oxblood-deep);
+    position:relative;
+    z-index:2;
+  }
+  .marquee__track{
+    display:flex;gap:3rem;align-items:center;
+    width:max-content;
+    animation:marq 42s linear infinite;
+    will-change:transform;
+  }
+  .marquee__item{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(1.5rem,2.2vw + .8rem,2.4rem);
+    letter-spacing:.005em;
+    font-variation-settings:"opsz" 72,"SOFT" 30,"WONK" 1;
+    display:inline-flex;align-items:center;gap:3rem;
+    white-space:nowrap;
+  }
+  .marquee__item .star{color:var(--copper);font-size:.7em;font-style:italic}
+  @keyframes marq{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion: reduce){
+    .marquee__track{animation:none;justify-content:center;width:100%;flex-wrap:wrap;gap:1.5rem}
+  }
+
+  /* ────── story / about ────── */
+  .story{
+    padding:clamp(4rem,9vw,7rem) 0;
+    background:var(--paper);
+  }
+  .story__grid{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);
+    gap:clamp(1.5rem,5vw,5rem);
+    align-items:start;
+  }
+  .story h2{margin-bottom:.4rem}
+  .story__kicker{
+    font-family:var(--serif);font-style:italic;font-weight:400;
+    font-size:clamp(1.05rem,.6vw + 1rem,1.3rem);
+    color:var(--oxblood);
+    margin:0 0 1.5rem;
+    line-height:1.35;
+  }
+  .story__body p{margin-bottom:1.1em;font-size:1.07rem;line-height:1.65;max-width:54ch}
+  .story__body p:first-of-type::first-letter{
+    font-family:var(--serif);
+    font-size:3.4em;float:left;line-height:.78;
+    padding:.18em .16em 0 0;
+    color:var(--oxblood);
+    font-weight:500;
+    font-variation-settings:"opsz" 144,"SOFT" 50;
+  }
+  .story__cred{
+    margin-top:2.2rem;display:grid;
+    grid-template-columns:repeat(3,1fr);
+    border-top:1px solid var(--rule);
+    padding-top:1.5rem;gap:1rem;
+  }
+  .story__cred div b{
+    display:block;
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:clamp(2.2rem,3vw + .5rem,3.2rem);
+    color:var(--oxblood);
+    line-height:1;
+    font-variation-settings:"opsz" 72,"SOFT" 25;
+  }
+  .story__cred div span{font-size:.82rem;color:var(--ink-soft);letter-spacing:.02em;font-style:italic;font-family:var(--serif)}
+  @media (max-width:780px){
+    .story__grid{grid-template-columns:1fr}
+    .story__cred{grid-template-columns:repeat(3,1fr);gap:.5rem}
+    .story__cred div b{font-size:2rem}
+  }
+
+  /* ────── menu (broadsheet) ────── */
+  .menu{
+    background:var(--ink);
+    color:var(--paper);
+    padding:clamp(4rem,9vw,7rem) 0;
+    position:relative;
+    overflow:hidden;
+  }
+  .menu::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(80% 60% at 80% 0%,rgba(198,141,91,.18),transparent 60%);
+    pointer-events:none;
+  }
+  .menu h2,.menu h3{color:var(--paper)}
+  .menu .eyebrow{color:var(--copper)}
+  .menu__intro{
+    max-width:54ch;margin-bottom:clamp(2.5rem,4vw,4rem);
+    color:color-mix(in srgb,var(--paper) 78%,transparent);
+    font-size:1.08rem;line-height:1.6;
+    font-family:var(--body);font-style:italic;
+  }
+  .menu__intro b{color:var(--paper);font-weight:500;font-style:normal;font-family:var(--serif)}
+  .menu__grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:clamp(2.5rem,4vw,4rem) clamp(2rem,5vw,5rem);
+  }
+  .dish-group{
+    border-top:1px solid color-mix(in srgb,var(--paper) 24%,transparent);
+    padding-top:1.4rem;
+    container-type:inline-size;
+  }
+  .dish-group__head{
+    display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+    margin-bottom:1.15rem;
+  }
+  .dish-group__head h3{font-size:clamp(1.4rem,1.5vw + .8rem,1.85rem);font-variation-settings:"opsz" 36,"SOFT" 30}
+  .dish-group__head em{
+    font-family:var(--serif);font-style:italic;font-weight:400;
+    color:var(--copper);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+    flex-shrink:0;
+  }
+  .dish-list{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+  .dish-list li{
+    font-family:var(--body);
+    font-size:1.02rem;
+    color:color-mix(in srgb,var(--paper) 86%,transparent);
+    line-height:1.45;
+    padding-left:1rem;position:relative;
+  }
+  .dish-list li::before{
+    content:"";position:absolute;left:0;top:.65em;
+    width:.4rem;height:1px;background:var(--copper);
+  }
+  .dish-list li i{font-style:italic;color:color-mix(in srgb,var(--paper) 60%,transparent);display:block;font-size:.88rem;margin-top:.15rem}
+  .menu__foot{
+    margin-top:clamp(2.5rem,5vw,4rem);
+    border-top:1px solid color-mix(in srgb,var(--paper) 24%,transparent);
+    padding-top:1.4rem;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+    font-family:var(--serif);font-style:italic;font-size:.95rem;
+    color:color-mix(in srgb,var(--paper) 72%,transparent);
+  }
+  .menu__foot a{color:var(--copper);text-decoration-color:var(--copper)}
+  @media (max-width:780px){
+    .menu__grid{grid-template-columns:1fr;gap:2rem}
+  }
+
+  /* ────── sunday slab ────── */
+  .sunday{
+    background:var(--oxblood);color:var(--paper);
+    padding:clamp(3.5rem,8vw,6rem) 0;
+    overflow:hidden;
+    position:relative;
+  }
+  .sunday::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(60% 80% at 15% 30%,rgba(198,141,91,.25),transparent 65%),
+               radial-gradient(40% 70% at 90% 80%,rgba(244,228,188,.12),transparent 60%);
+    pointer-events:none;
+  }
+  .sunday__grid{
+    display:grid;grid-template-columns:1fr auto;
+    align-items:end;gap:2rem 3rem;
+  }
+  .sunday h2{
+    color:var(--paper);
+    font-size:clamp(2.2rem,5vw + .5rem,4.8rem);
+    letter-spacing:-.03em;
+  }
+  .sunday h2 em{
+    font-style:italic;color:var(--paper-warm);
+    font-variation-settings:"opsz" 144,"SOFT" 60,"WONK" 1;
+  }
+  .sunday p{
+    font-family:var(--body);font-size:1.1rem;line-height:1.55;
+    color:color-mix(in srgb,var(--paper) 88%,transparent);
+    max-width:46ch;margin-top:1.2rem;
+  }
+  .sunday__time{
+    text-align:right;
+    font-family:var(--serif);font-style:italic;
+    color:var(--paper-warm);font-size:1rem;
+    border-left:1px solid var(--rule-cream);
+    padding-left:1.4rem;
+  }
+  .sunday__time b{
+    display:block;font-style:normal;font-weight:500;
+    font-size:clamp(1.4rem,2vw + .5rem,2.1rem);color:var(--paper);
+    margin-top:.3rem;letter-spacing:-.01em;
+  }
+  @media (max-width:680px){
+    .sunday__grid{grid-template-columns:1fr}
+    .sunday__time{text-align:left;border-left:0;border-top:1px solid var(--rule-cream);padding-left:0;padding-top:1.2rem}
+  }
+
+  /* ────── gallery (placeholder) ────── */
+  .gallery{
+    background:var(--paper-warm);
+    padding:clamp(4rem,8vw,6rem) 0;
+  }
+  .gallery__intro{
+    display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;
+    gap:1rem;margin-bottom:clamp(1.8rem,3vw,2.6rem);
+  }
+  .gallery__intro p{
+    max-width:36ch;font-style:italic;color:var(--ink-soft);font-family:var(--serif);
+    font-size:1.02rem;line-height:1.5;
+  }
+  .gallery__grid{
+    display:grid;
+    grid-template-columns:repeat(12,1fr);
+    grid-auto-rows:minmax(7.5rem,1fr);
+    gap:1rem;
+  }
+  .gallery__tile{
+    background:color-mix(in srgb,var(--paper-soft) 70%,var(--paper));
+    border:1px solid var(--rule);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--ink-soft);
+    font-family:var(--serif);font-style:italic;
+    font-size:.92rem;
+    text-align:center;padding:1rem;
+    position:relative;overflow:hidden;
+  }
+  .gallery__tile::after{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(45deg,transparent 0 14px,color-mix(in srgb,var(--oxblood) 6%,transparent) 14px 15px);
+    pointer-events:none;
+  }
+  .g1{grid-column:span 7;grid-row:span 2}
+  .g2{grid-column:span 5;grid-row:span 1}
+  .g3{grid-column:span 5;grid-row:span 1}
+  .g4{grid-column:span 4;grid-row:span 1}
+  .g5{grid-column:span 4;grid-row:span 1}
+  .g6{grid-column:span 4;grid-row:span 1}
+  @media (max-width:680px){
+    .gallery__grid{grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(6rem,1fr)}
+    .g1{grid-column:span 6;grid-row:span 2}
+    .g2,.g3{grid-column:span 3}
+    .g4,.g5,.g6{grid-column:span 2}
+  }
+
+  /* ────── contact (letterhead) ────── */
+  .contact{
+    padding:clamp(4rem,9vw,7rem) 0;
+    background:var(--paper);
+  }
+  .contact__grid{
+    display:grid;grid-template-columns:1.1fr 1fr;
+    gap:clamp(2rem,5vw,4.5rem);
+    align-items:start;
+  }
+  .letterhead{
+    font-family:var(--serif);
+    line-height:1.4;
+  }
+  .letterhead .top-rule{height:1px;background:var(--ink);width:5rem;margin-bottom:1.5rem}
+  .letterhead h2{margin-bottom:1.4rem}
+  .letterhead address{
+    font-style:normal;
+    font-size:clamp(1.05rem,.6vw + 1rem,1.25rem);
+    color:var(--ink);
+    line-height:1.55;
+  }
+  .letterhead address b{font-weight:500;font-style:italic;display:block;margin-bottom:.4rem;color:var(--oxblood)}
+  .letterhead .phone-block{
+    margin-top:2rem;padding-top:1.5rem;
+    border-top:1px solid var(--rule);
+    display:grid;gap:1.2rem;
+  }
+  .letterhead .phone-block a{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(2rem,3.5vw + .5rem,3rem);
+    color:var(--oxblood);text-decoration:none;
+    letter-spacing:-.02em;line-height:1;
+    font-variation-settings:"opsz" 72,"SOFT" 25;
+    display:inline-block;
+  }
+  .letterhead .phone-block a:hover{color:var(--oxblood-deep)}
+  .letterhead .phone-block span{font-style:italic;color:var(--ink-soft);font-size:.92rem}
+  .hours-card{
+    background:var(--paper-soft);
+    border:1px solid var(--rule);
+    padding:clamp(1.5rem,3vw,2.2rem);
+  }
+  .hours-card h3{margin-bottom:1.2rem}
+  .hours-list{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+  .hours-list li{
+    display:grid;grid-template-columns:auto 1fr auto;gap:.6rem;
+    align-items:baseline;font-family:var(--body);font-size:1rem;
+    padding:.35rem 0;
+    border-bottom:1px dashed var(--rule);
+  }
+  .hours-list li:last-child{border-bottom:0}
+  .hours-list li b{font-family:var(--serif);font-weight:500;color:var(--ink);font-size:.95rem;text-transform:uppercase;letter-spacing:.06em}
+  .hours-list li i{font-style:normal;color:transparent;background:linear-gradient(to right,var(--rule) 50%,transparent 50%);background-size:6px 1px;background-position:0 70%;background-repeat:repeat-x;height:1px;margin-bottom:.18em}
+  .hours-list li span{font-family:var(--body);color:var(--ink-soft)}
+  .hours-list li.closed span{color:color-mix(in srgb,var(--ink-soft) 60%,transparent);font-style:italic}
+
+  .map{
+    margin-top:clamp(2.5rem,5vw,3.5rem);
+    aspect-ratio:21/9;
+    border:1px solid var(--rule);
+    background:var(--paper-warm);
+    overflow:hidden;
+  }
+  .map iframe{width:100%;height:100%;border:0;display:block;filter:saturate(.85) contrast(.95)}
+  @media (max-width:780px){
+    .contact__grid{grid-template-columns:1fr}
+    .map{aspect-ratio:4/3}
+  }
+
+  /* ────── footer ────── */
+  footer{
+    background:var(--ink);color:var(--paper-warm);
+    padding:clamp(3rem,6vw,4.5rem) 0 2.5rem;
+  }
+  .foot{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr;
+    gap:2rem 3rem;
+  }
+  .foot__mark{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(2rem,3vw + .5rem,3rem);
+    color:var(--paper);letter-spacing:-.02em;line-height:.95;
+    font-variation-settings:"opsz" 72,"SOFT" 25;
+  }
+  .foot__mark small{
+    display:block;font-family:var(--body);font-style:italic;
+    color:color-mix(in srgb,var(--paper-warm) 70%,transparent);
+    font-size:.85rem;margin-top:.6rem;letter-spacing:.05em;font-weight:400;
+  }
+  .foot h4{
+    font-family:var(--body);font-weight:500;font-size:.72rem;
+    text-transform:uppercase;letter-spacing:.22em;color:var(--copper);
+    margin:0 0 .9rem;
+  }
+  .foot p,.foot a,.foot li{
+    font-family:var(--body);font-size:.97rem;line-height:1.55;
+    color:color-mix(in srgb,var(--paper-warm) 88%,transparent);
+  }
+  .foot ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
+  .foot a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color .25s ease}
+  .foot a:hover{border-bottom-color:var(--copper);color:var(--paper)}
+  .foot__bottom{
+    margin-top:clamp(2.5rem,5vw,3.5rem);
+    padding-top:1.5rem;
+    border-top:1px solid color-mix(in srgb,var(--paper-warm) 20%,transparent);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+    font-family:var(--serif);font-style:italic;font-size:.88rem;
+    color:color-mix(in srgb,var(--paper-warm) 60%,transparent);
+  }
+  @media (max-width:780px){.foot{grid-template-columns:1fr 1fr;gap:2rem}.foot__mark{grid-column:span 2}}
+  @media (max-width:480px){.foot{grid-template-columns:1fr}.foot__mark{grid-column:auto}}
+
+  /* scroll reveal */
+  @supports (animation-timeline: view()){
+    .reveal{
+      animation:rise both;
+      animation-timeline:view();
+      animation-range:entry 0% cover 22%;
+    }
+    @keyframes rise{
+      from{opacity:0;transform:translateY(1.8rem)}
+      to{opacity:1;transform:translateY(0)}
+    }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a href="#top" class="brand">
+      Baltistan
+      <small>Hitchin Road · Luton</small>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#story">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="tel-pill" href="tel:+441582413025">01582 413025</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero__grid">
+        <div class="hero__lead">
+          <div class="hero__title">
+            <h1>Baltis<span class="ampers">t</span>an</h1>
+            <div class="est">
+              <b>Est. 1995</b>
+              cooked on Hitchin Road<br>for thirty years &amp; counting
+            </div>
+          </div>
+
+          <p class="hero__caption reveal">
+            A neighbourhood Indian and Balti house at the LU2 end of Hitchin Road. The tandoor was lit before half the street's restaurants existed, and most weeks it's the same hands at the stove. Sit in the dining room, ring for collection, or have it brought to your door.
+          </p>
+
+          <div class="hero__cta">
+            <a class="btn" href="#menu">Read the menu <span class="arr">→</span></a>
+            <a class="btn btn--ghost" href="tel:+441582413025">Call to book</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="status" aria-label="Opening status and hours">
+        <span class="status__dot"><i aria-hidden="true"></i> Dining Room Open Tonight</span>
+        <span class="status__line"><em>Last orders at the kitchen pass</em></span>
+        <span class="status__hours">Tue–Thu <b>5pm</b> · Fri–Sat <b>5pm – midnight</b> · Sun <b>noon – 10pm</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span class="marquee__item">Tandoori <span class="star">✦</span></span>
+      <span class="marquee__item">Balti <span class="star">✦</span></span>
+      <span class="marquee__item">Biryani <span class="star">✦</span></span>
+      <span class="marquee__item">Chef's Specials <span class="star">✦</span></span>
+      <span class="marquee__item">Sunday Buffet <span class="star">✦</span></span>
+      <span class="marquee__item">Thali <span class="star">✦</span></span>
+      <span class="marquee__item">Seafood Starters <span class="star">✦</span></span>
+      <!-- duplicate for seamless loop -->
+      <span class="marquee__item">Tandoori <span class="star">✦</span></span>
+      <span class="marquee__item">Balti <span class="star">✦</span></span>
+      <span class="marquee__item">Biryani <span class="star">✦</span></span>
+      <span class="marquee__item">Chef's Specials <span class="star">✦</span></span>
+      <span class="marquee__item">Sunday Buffet <span class="star">✦</span></span>
+      <span class="marquee__item">Thali <span class="star">✦</span></span>
+      <span class="marquee__item">Seafood Starters <span class="star">✦</span></span>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <section class="story" id="story">
+    <div class="wrap story__grid">
+      <div class="reveal">
+        <p class="eyebrow"><span class="rule-tiny"></span>About the house</p>
+        <h2>Thirty years on the same stretch of road.</h2>
+      </div>
+      <div class="reveal">
+        <p class="story__kicker">Named for the mountain region between the Karakoram and Kashmir — the original home of Balti cooking. Brought to Luton in 1995 and held there ever since.</p>
+        <div class="story__body">
+          <p>Baltistan opened on Hitchin Road in 1995 and never moved. The tandoor sits in the same spot. The chef's specials are still written out on a card behind the bar. Sunday afternoons fill up with families ordering the buffet two ways — first round mild, second round hot.</p>
+          <p>The menu is unapologetically classic: tandoori cooked over fierce flame, slow-rendered Baltis stirred at the pass, biryanis sealed with rice in the kitchen. Vegetarian dishes are handled with the same care as the meat. Spice level is a conversation, not a guess.</p>
+          <p>Whether you sit in our air-conditioned dining room, ring for collection, or have your meal carried to your door by one of our drivers — the kitchen cooks the same way for every ticket.</p>
+        </div>
+        <div class="story__cred">
+          <div><b>1995</b><span>year the tandoor was lit</span></div>
+          <div><b>LU2</b><span>Hitchin Road, Luton</span></div>
+          <div><b>7 nights</b><span>delivery &amp; collection</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <p class="eyebrow"><span class="rule-tiny"></span>The kitchen</p>
+      <h2>What the kitchen cooks.</h2>
+      <p class="menu__intro reveal">
+        <b>A snapshot of the kitchen's repertoire.</b> The full card — with prices, milder &amp; hotter variations, and Chef's Specials that change with the season — is given out at the table or read down the phone. Anything you can think of that belongs on an Indian and Balti menu, we likely cook it.
+      </p>
+
+      <div class="menu__grid">
+
+        <div class="dish-group reveal">
+          <div class="dish-group__head">
+            <h3>From the Tandoor</h3>
+            <em>Charcoal-fired</em>
+          </div>
+          <ul class="dish-list">
+            <li>Tandoori Chicken <i>marinated overnight, fired over flame</i></li>
+            <li>Chicken Tikka <i>boneless breast, yoghurt &amp; spice</i></li>
+            <li>Lamb Tikka &amp; Sheek Kebab</li>
+            <li>Mixed Tandoori Grill</li>
+            <li>Tandoori King Prawn</li>
+          </ul>
+        </div>
+
+        <div class="dish-group reveal">
+          <div class="dish-group__head">
+            <h3>Balti Dishes</h3>
+            <em>The house style</em>
+          </div>
+          <ul class="dish-list">
+            <li>Balti Chicken or Lamb</li>
+            <li>Balti Chicken Tikka Masala</li>
+            <li>Balti Karahi Gosht</li>
+            <li>Balti Tropical <i>chicken with fresh fruit</i></li>
+            <li>Balti Vegetable Special</li>
+          </ul>
+        </div>
+
+        <div class="dish-group reveal">
+          <div class="dish-group__head">
+            <h3>Biryani</h3>
+            <em>Sealed in the pot</em>
+          </div>
+          <ul class="dish-list">
+            <li>Chicken Biryani</li>
+            <li>Lamb Biryani</li>
+            <li>King Prawn Biryani</li>
+            <li>Vegetable Biryani</li>
+            <li>Special Biryani <i>mixed meat &amp; prawn</i></li>
+          </ul>
+        </div>
+
+        <div class="dish-group reveal">
+          <div class="dish-group__head">
+            <h3>Chef's Specialities</h3>
+            <em>Off-card &amp; seasonal</em>
+          </div>
+          <ul class="dish-list">
+            <li>Murgh Massala <i>whole spring chicken, off-bone</i></li>
+            <li>Garlic Chilli Chicken</li>
+            <li>Lamb Achari <i>pickled spice base</i></li>
+            <li>King Prawn Patia <i>sweet, sour &amp; hot</i></li>
+            <li>Methi Gosht <i>fenugreek &amp; lamb</i></li>
+          </ul>
+        </div>
+
+        <div class="dish-group reveal">
+          <div class="dish-group__head">
+            <h3>Classics</h3>
+            <em>How they should taste</em>
+          </div>
+          <ul class="dish-list">
+            <li>Chicken Tikka Masala</li>
+            <li>Korma · Passanda · Pasanda</li>
+            <li>Madras · Vindaloo · Phall</li>
+            <li>Rogan Josh · Dopiaza · Dhansak</li>
+            <li>Jalfrezi · Bhuna · Karahi</li>
+          </ul>
+        </div>
+
+        <div class="dish-group reveal">
+          <div class="dish-group__head">
+            <h3>Vegetarian &amp; Sides</h3>
+            <em>Cooked with the same care</em>
+          </div>
+          <ul class="dish-list">
+            <li>Tarka Daal &amp; Daal Makhani</li>
+            <li>Sag Aloo · Sag Paneer · Bombay Aloo</li>
+            <li>Mushroom Bhaji · Cauliflower Bhaji</li>
+            <li>Naan, Peshwari, Garlic &amp; Cheese Naan</li>
+            <li>Pilau, Mushroom, Coconut Rice</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <p class="menu__foot">
+        <span>Allergens &amp; spice levels — please ask. We can usually adapt almost anything.</span>
+        <span><a href="tel:+441582413025">01582 413025</a> · delivery 30–40 min · collection 15–20 min</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- SUNDAY -->
+  <section class="sunday" aria-label="Sunday Buffet">
+    <div class="wrap">
+      <div class="sunday__grid">
+        <div>
+          <p class="eyebrow" style="color:var(--paper-warm)"><span class="rule-tiny"></span>Sunday afternoons</p>
+          <h2>The Sunday <em>Buffet.</em></h2>
+          <p>Fresh from the kitchen, refilled all afternoon — tandoori, curries, biryani, sides &amp; sweets. Families &amp; tables of friends, two rounds is normal, three is welcome. Best to book if you're more than four.</p>
+        </div>
+        <div class="sunday__time">
+          Sundays<br>
+          <b>12pm – 10pm</b>
+          <p style="font-family:var(--body);font-style:italic;font-size:.92rem;margin-top:1rem;color:color-mix(in srgb,var(--paper) 80%,transparent)">Walk-in or book ahead — call the dining room.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="gallery">
+    <div class="wrap">
+      <div class="gallery__intro">
+        <div>
+          <p class="eyebrow"><span class="rule-tiny"></span>The dining room</p>
+          <h2>Photographs of the room &amp; the kitchen.</h2>
+        </div>
+        <p>We're refreshing this gallery with new photography of the room, the tandoor and the chef's specials. Until then, the doors are open and so is the kitchen.</p>
+      </div>
+      <div class="gallery__grid" aria-label="Gallery — photographs coming soon">
+        <div class="gallery__tile g1">The tandoor</div>
+        <div class="gallery__tile g2">The dining room</div>
+        <div class="gallery__tile g3">Chef's specials card</div>
+        <div class="gallery__tile g4">Sunday buffet</div>
+        <div class="gallery__tile g5">The pass</div>
+        <div class="gallery__tile g6">Front of house</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow"><span class="rule-tiny"></span>Find us · book · order</p>
+      <div class="contact__grid">
+
+        <div class="letterhead reveal">
+          <div class="top-rule"></div>
+          <h2>Hitchin Road, Luton.</h2>
+          <address>
+            <b>Baltistan</b>
+            317 Hitchin Road<br>
+            Luton<br>
+            LU2 7SL
+          </address>
+          <div class="phone-block">
+            <span>Bookings, collection &amp; delivery</span>
+            <a href="tel:+441582413025">01582 413025</a>
+          </div>
+        </div>
+
+        <div class="hours-card reveal">
+          <p class="eyebrow"><span class="rule-tiny"></span>Opening hours</p>
+          <h3>The kitchen's week.</h3>
+          <ul class="hours-list">
+            <li class="closed"><b>Monday</b><i></i><span>Closed — kitchen rests</span></li>
+            <li><b>Tuesday</b><i></i><span>5pm – 11pm</span></li>
+            <li><b>Wednesday</b><i></i><span>5pm – 11pm</span></li>
+            <li><b>Thursday</b><i></i><span>5pm – 11pm</span></li>
+            <li><b>Friday</b><i></i><span>5pm – 12am</span></li>
+            <li><b>Saturday</b><i></i><span>5pm – 12am</span></li>
+            <li><b>Sunday</b><i></i><span>12pm – 10pm · buffet</span></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="map" aria-label="Map of 317 Hitchin Road, Luton, LU2 7SL">
+        <iframe
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Baltistan, 317 Hitchin Road, Luton LU2 7SL"
+          src="https://www.google.com/maps?q=317+Hitchin+Road,+Luton,+LU2+7SL&output=embed">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot__mark">
+      Baltistan
+      <small>Indian &amp; Balti · Est. 1995 · Hitchin Road, Luton</small>
+    </div>
+    <div>
+      <h4>Visit</h4>
+      <p>317 Hitchin Road<br>Luton, LU2 7SL</p>
+      <p style="margin-top:1rem"><a href="https://www.google.com/maps?q=317+Hitchin+Road,+Luton,+LU2+7SL" target="_blank" rel="noopener">Open in Maps →</a></p>
+    </div>
+    <div>
+      <h4>Reach the kitchen</h4>
+      <ul>
+        <li><a href="tel:+441582413025">01582 413025</a></li>
+        <li><a href="#menu">Read the menu</a></li>
+        <li><a href="#contact">Hours &amp; bookings</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot__bottom">
+    <span>© Baltistan, Luton. Dining room &amp; takeaway since 1995.</span>
+    <span>Set in <em>Fraunces</em> &amp; <em>Newsreader</em>.</span>
+  </div>
+</footer>
+
+</body>
+</html>
